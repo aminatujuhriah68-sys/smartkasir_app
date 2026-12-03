@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 // Mengimpor layar Tab 0: Beranda & Katalog Produk (Modul M11)
 import 'dashboard_page.dart';
 
+// Mengimpor layar Tab 1 & Tab 2: Kasir POS & Riwayat Transaksi (Modul M14)
+import 'riwayat_transaksi_page.dart';
+import 'transaksi_pos_page.dart';
+
 // Mengimpor layar Tab 3: Profil Toko & Kelola Staf Karyawan (Modul M12)
 import 'profil_toko_page.dart';
 
@@ -24,21 +28,11 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
     // Indeks 0: Tab Beranda (Katalog Produk & Operasi CRUD SQLite)
     const DashboardPage(),
 
-    // Indeks 1: Tab Kasir POS (Placeholder antarmuka transaksi penjualan Modul M14)
-    const Center(
-      child: Text(
-        'Menu 2: Transaksi Kasir POS (Modul M14)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
+    // Indeks 1: Tab Kasir POS (Antarmuka transaksi penjualan Modul M14)
+    const TransaksiPosPage(),
 
-    // Indeks 2: Tab Riwayat (Placeholder laporan penjualan & rekap omzet Modul M14)
-    const Center(
-      child: Text(
-        'Menu 3: Riwayat Penjualan & Laporan (Modul M14)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
+    // Indeks 2: Tab Riwayat (Riwayat penjualan & rekap omzet Modul M14)
+    const RiwayatTransaksiPage(),
 
     // Indeks 3: Tab Toko (Layar Profil Toko SharedPreferences & Kelola Staf Karyawan M12)
     const ProfilTokoPage(),
@@ -62,12 +56,10 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
             ),
           ],
         ),
-
         // Komponen bilah navigasi bawah resmi Flutter
         child: BottomNavigationBar(
           // Menetapkan indeks tombol navigasi yang sedang aktif tersorot
           currentIndex: _currentIndex,
-
           // Fungsi callback yang dipicu secara otomatis saat mahasiswa/pengguna menyentuh tab
           onTap: (index) {
             setState(() {
@@ -75,26 +67,20 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
               _currentIndex = index;
             });
           },
-
           // Memastikan seluruh 4 label dan ikon menu tetap statis dan terlihat jelas tanpa bergeser
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
-
           // Warna tema utama Navy (#1E3A8A) saat tab dalam kondisi aktif dipilih
           selectedItemColor: const Color(0xFF1E3A8A),
-
           // Warna abu-abu netral untuk tab yang sedang tidak aktif
           unselectedItemColor: Colors.grey.shade500,
-
           // Format tipografi label teks tab yang sedang aktif
           selectedLabelStyle: const TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 11,
           ),
-
           // Format tipografi label teks tab yang tidak aktif
           unselectedLabelStyle: const TextStyle(fontSize: 10),
-
           // Daftar 4 tombol navigasi beserta ikon dan label teksnya
           items: const [
             // Item Tab 0: Menu Beranda
@@ -103,21 +89,18 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
               activeIcon: Icon(Icons.storefront),
               label: 'Beranda',
             ),
-
             // Item Tab 1: Menu Kasir
             BottomNavigationBarItem(
               icon: Icon(Icons.shopping_cart_outlined),
               activeIcon: Icon(Icons.shopping_cart),
               label: 'Kasir',
             ),
-
             // Item Tab 2: Menu Riwayat Transaksi
             BottomNavigationBarItem(
               icon: Icon(Icons.receipt_long_outlined),
               activeIcon: Icon(Icons.receipt_long),
               label: 'Riwayat',
             ),
-
             // Item Tab 3: Menu Toko & Staf Karyawan
             BottomNavigationBarItem(
               icon: Icon(Icons.store_outlined),
